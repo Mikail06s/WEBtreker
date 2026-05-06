@@ -1,0 +1,401 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 10% 20%, #1e2b3c, #0f1a24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+/* Экран авторизации (главный) */
+.screen {
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+.auth-container {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.site-title {
+    font-size: 4rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #d9eaff, #9bb8d4);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.tagline {
+    color: #a0c0da;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+
+.auth-card {
+    background: rgba(30, 45, 60, 0.7);
+    backdrop-filter: blur(12px);
+    border-radius: 2rem;
+    padding: 2rem 1.8rem;
+    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    justify-content: center;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    color: #b8d0e8;
+    transition: 0.2s;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-btn.active {
+    color: white;
+    border-bottom-color: #6c9bd6;
+}
+
+.auth-form {
+    display: none;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.auth-form.active {
+    display: flex;
+}
+
+.input-group {
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    color: #c3d6ec;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: rgba(20, 35, 50, 0.6);
+    border: 1px solid #3e5a74;
+    border-radius: 1rem;
+    color: white;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #6c9bd6;
+    background: #1f3448;
+}
+
+.auth-btn {
+    background: linear-gradient(95deg, #4676b0, #2c5785);
+    border: none;
+    padding: 0.8rem;
+    border-radius: 2rem;
+    font-weight: bold;
+    font-size: 1rem;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 0.5rem;
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(95deg, #5588c2, #3a6a9a);
+    box-shadow: 0 8px 18px -6px #1f3448;
+}
+
+.error-message {
+    font-size: 0.75rem;
+    color: #ffb3a7;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+/* ------------------- ТРЕКЕР (после входа) ------------------ */
+.tracker-wrapper {
+    max-width: 750px;
+    margin: 0 auto;
+    background: rgba(20, 30, 40, 0.65);
+    backdrop-filter: blur(16px);
+    border-radius: 2rem;
+    padding: 1.8rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 25px 40px -12px black;
+}
+
+.tracker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.tracker-header h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    background: linear-gradient(120deg, #ecf5ff, #b8d4ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.logout-btn {
+    background: rgba(220, 70, 70, 0.2);
+    border: 1px solid #d66;
+    color: #ffbcbc;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 0.8rem;
+}
+
+.logout-btn:hover {
+    background: rgba(220, 70, 70, 0.5);
+    color: white;
+    border-color: #ff8888;
+}
+
+.stats-panel {
+    background: rgba(0,0,0,0.3);
+    border-radius: 1.5rem;
+    padding: 1rem 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
+.stats-info {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.stats-label {
+    color: #bdd4f0;
+}
+
+.stats-percent {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #94c0ff;
+}
+
+.progress-container {
+    background: #2a3f50;
+    border-radius: 30px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 0.7rem;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #78b0e0, #3f8bcb);
+    border-radius: 30px;
+    transition: width 0.35s ease;
+}
+
+.stats-counter {
+    font-size: 0.8rem;
+    color: #bbd2ea;
+    text-align: right;
+}
+
+.add-habit-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.8rem;
+}
+
+.add-habit-form input {
+    flex: 1;
+    background: #1f2f3c;
+    border: 1px solid #3c5c77;
+    padding: 0.8rem 1.2rem;
+    border-radius: 60px;
+    color: white;
+    font-size: 0.95rem;
+}
+
+.add-habit-form input:focus {
+    outline: none;
+    border-color: #6c9bd6;
+}
+
+.add-habit-form button {
+    background: #2f6b9b;
+    border: none;
+    padding: 0 1.6rem;
+    border-radius: 40px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-habit-form button:hover {
+    background: #4183b5;
+    transform: scale(0.97);
+}
+
+.habits-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    color: #cbe2ff;
+}
+
+.clean-btn {
+    background: rgba(255, 190, 80, 0.15);
+    border: 1px solid #e6b873;
+    color: #ffe1aa;
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.clean-btn:hover {
+    background: rgba(255, 190, 80, 0.4);
+}
+
+.habits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.habits-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.habits-list::-webkit-scrollbar-track {
+    background: #1e2f3c;
+    border-radius: 10px;
+}
+
+.habits-list::-webkit-scrollbar-thumb {
+    background: #5b84ac;
+    border-radius: 10px;
+}
+
+.habit-card {
+    background: #1f2e3b;
+    border-radius: 1.2rem;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.15s;
+    border: 1px solid #37566d;
+}
+
+.habit-card:hover {
+    background: #253b4a;
+    transform: translateX(4px);
+}
+
+.habit-checkbox {
+    width: 22px;
+    height: 22px;
+    accent-color: #5f9bd5;
+    cursor: pointer;
+}
+
+.habit-text {
+    flex: 1;
+    font-size: 1rem;
+    color: #eef4ff;
+    word-break: break-word;
+}
+
+.completed-text {
+    text-decoration: line-through;
+    color: #8aaec9;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.6;
+    color: #ed9f9f;
+    transition: 0.2s;
+    width: 32px;
+    height: 32px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+    background: #4a2a2a;
+    transform: scale(1.05);
+}
+
+.empty-placeholder {
+    text-align: center;
+    padding: 2rem;
+    color: #8ba9c2;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 550px) {
+    .tracker-wrapper {
+        padding: 1.2rem;
+    }
+    .site-title {
+        font-size: 2.6rem;
+    }
+    .auth-card {
+        padding: 1.5rem;
+    }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>HabitFlow — трекер привычек</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ЭКРАН АВТОРИЗАЦИИ (главный экран) -->
+    <div class="screen" id="authScreen">
+        <div class="auth-container">
+            <h1 class="site-title">HabitFlow</h1>
+            <p class="tagline">Маленькие шаги к большим целям</p>
+            
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Вход</button>
+                    <button class="tab-btn" data-tab="register">Регистрация</button>
+                </div>
+                
+                <!-- Форма входа -->
+                <form id="loginForm" class="auth-form active">
+                    <div class="input-group">
+                        <label>Логин</label>
+                        <input type="text" id="loginUsername" placeholder="Введите логин" autocomplete="username">
+                    </div>
+                    <div class="input-group">
+                        <label>Пароль</label>
+                        <input type="password" id="loginPassword" placeholder="Введите пароль" autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="auth-btn">Войти</button>
+                    <div class="error-message" id="loginError"></div>
+                </form>
+                
+                <!-- Форма регистрации -->
+                <form id="registerForm" class="auth-form">
+                    <div class="input-group">
+                        <label>Логин</label>
+                        <input type="text" id="regUsername" placeholder="Придумайте логин" autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label>Пароль</label>
+                        <input type="password" id="regPassword" placeholder="Придумайте пароль" autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="auth-btn">Зарегистрироваться</button>
+                    <div class="error-message" id="regError"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН ТРЕКЕРА (после авторизации) -->
+    <div class="screen hidden" id="trackerScreen">
+        <div class="tracker-wrapper">
+            <div class="tracker-header">
+                <h2>📅 Привычки на сегодня</h2>
+                <button class="logout-btn" id="logoutBtn">🚪 Выйти</button>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stats-info">
+                    <span class="stats-label">Прогресс дня</span>
+                    <span class="stats-percent" id="percentText">0%</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="stats-counter" id="statsText">0 из 0 выполнено</div>
+            </div>
+
+            <form class="add-habit-form" id="habitForm">
+                <input type="text" id="habitInput" placeholder="Новая привычка, например: пробежка, вода, чтение" maxlength="60" autocomplete="off">
+                <button type="submit">+ Добавить</button>
+            </form>
+
+            <div class="habits-header">
+                <span>Мои цели</span>
+                <button class="clean-btn" id="clearCompletedBtn">🗑️ Очистить выполненные</button>
+            </div>
+
+            <div id="habitsList" class="habits-list">
+                <div class="empty-placeholder">✨ Добавьте первую привычку</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
